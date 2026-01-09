@@ -1,0 +1,460 @@
+@font-face {
+    font-family: Acumin;
+    font-weight: bold;
+    src: url("Acumin-BdPro.otf") format("opentype");
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#app-container {
+    width: 100%;
+    max-width: none;
+    display: flex;
+    min-height: 100vh;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+    color: #1e293b;
+    font-size: 15px;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+}
+
+hr {
+    margin: 1.5rem 0;
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
+}
+
+.banner {
+    height: 70px;
+    padding: 0 3rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+}
+
+.banner Img {
+    height: 2.5rem;
+    width: auto;
+}
+
+H5 {
+    color: #8b5cf6;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+H3 {
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+H5, H3 {
+    font-family: Acumin, "Inter", sans-serif;
+}
+
+#left-column {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 380px;
+    height: 100vh;
+    padding: 2rem;
+    padding-top: calc(70px + 2rem);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(139, 92, 246, 0.15);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#left-column::-webkit-scrollbar {
+    width: 6px;
+}
+
+#left-column::-webkit-scrollbar-track {
+    background: rgba(139, 92, 246, 0.05);
+}
+
+#left-column::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.3);
+    border-radius: 3px;
+}
+
+#left-column::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.5);
+}
+
+#description-card {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+#control-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+#control-card > p {
+    font-weight: 600;
+    color: #8b5cf6;
+    margin-bottom: 0.75rem;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+#control-card > p:first-child {
+    margin-top: 0;
+}
+
+#right-column {
+    margin-left: 380px;
+    margin-top: 70px;
+    padding: 2rem 3rem;
+    width: calc(100% - 380px);
+    min-height: calc(100vh - 70px);
+    background: transparent;
+}
+
+.table-row {
+    height: 70px;
+    vertical-align: middle;
+    font-size: 14px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    padding: 0 1rem;
+}
+
+.table-row:hover {
+    background: rgba(139, 92, 246, 0.08) !important;
+    transform: translateX(8px);
+}
+
+.wait_time_graph > div, .patient_score_graph > div {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+.draglayer {
+    cursor: pointer !important;
+}
+
+#intro {
+    margin-top: 1rem;
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+#patient_volume_card, #wait_time_card {
+    background: white;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    border-radius: 24px;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    backdrop-filter: blur(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+#patient_volume_card:hover, #wait_time_card:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+}
+
+#patient_volume_card > b, #wait_time_card > b {
+    display: block;
+    color: #0f172a;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+#patient_volume_hm {
+    height: 450px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(139, 92, 246, 0.02);
+    padding: 1rem;
+}
+
+.table-row:nth-child(even) {
+    background-color: rgba(139, 92, 246, 0.03);
+}
+
+.row-department > b {
+    display: table-cell;
+    vertical-align: middle;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#header_wait_time_min, #header_care_score {
+    display: table;
+}
+
+#header_wait_time_min > b, #header_care_score > b {
+    display: table-cell;
+    vertical-align: middle;
+    color: #8b5cf6;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+#header {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+    border-radius: 16px;
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+#header b {
+    color: #0f172a !important;
+}
+
+/* Dropdown styling */
+.Select-control {
+    background: white !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+    border-radius: 12px !important;
+    transition: all 0.3s ease !important;
+    color: #1e293b !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.Select-control:hover {
+    border-color: rgba(139, 92, 246, 0.4) !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1) !important;
+}
+
+.is-focused .Select-control {
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15) !important;
+}
+
+.Select-menu-outer {
+    background: white !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+    margin-top: 4px !important;
+}
+
+.Select-option {
+    background: transparent !important;
+    color: #1e293b !important;
+    padding: 12px 16px !important;
+}
+
+.Select-option.is-focused {
+    background: rgba(139, 92, 246, 0.08) !important;
+}
+
+.Select-option.is-selected {
+    background: rgba(139, 92, 246, 0.15) !important;
+    color: #8b5cf6 !important;
+    font-weight: 600 !important;
+}
+
+.Select-value-label,
+.Select-placeholder {
+    color: #1e293b !important;
+}
+
+.Select-placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Date picker styling */
+.DateRangePickerInput {
+    background: white !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.DateInput {
+    background: transparent !important;
+}
+
+.DateInput_input {
+    background: transparent !important;
+    border: none !important;
+    color: #1e293b !important;
+    font-size: 14px !important;
+    padding: 12px 16px !important;
+    font-weight: 500 !important;
+}
+
+.DateInput_input::placeholder {
+    color: #94a3b8 !important;
+}
+
+.DateInput_input:focus {
+    border: none !important;
+    outline: none !important;
+}
+
+.DateRangePickerInput:hover {
+    border-color: rgba(139, 92, 246, 0.4) !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1) !important;
+}
+
+.DateRangePickerInput__withBorder:focus-within {
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15) !important;
+}
+
+.CalendarDay__selected,
+.CalendarDay__selected:active,
+.CalendarDay__selected:hover {
+    background: #8b5cf6 !important;
+    border: 1px solid #8b5cf6 !important;
+    color: white !important;
+}
+
+.CalendarDay__selected_span {
+    background: rgba(139, 92, 246, 0.2) !important;
+    border: 1px solid rgba(139, 92, 246, 0.3) !important;
+    color: #8b5cf6 !important;
+}
+
+.CalendarDay__hovered_span,
+.CalendarDay__hovered_span:hover {
+    background: rgba(139, 92, 246, 0.15) !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+}
+
+.DayPickerKeyboardShortcuts_show__bottomRight::before {
+    border-top-color: #8b5cf6 !important;
+}
+
+.DayPicker_weekHeader {
+    color: #64748b !important;
+}
+
+.CalendarMonth_caption {
+    color: #0f172a !important;
+}
+
+.DayPicker_transitionContainer {
+    background: white !important;
+}
+
+/*
+  ##Device = Most of the Smartphones Mobiles / ipad (Portrait)
+  */
+
+@media only screen and (max-width: 750px), screen and (min-width: 768px) and (max-width: 1024px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .banner {
+        height: 60px;
+        padding: 0 1rem;
+    }
+
+    h5 {
+        font-size: 0.75rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    #left-column {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+        top: 0;
+    }
+
+    #right-column {
+        margin-left: 0;
+        margin-top: 0;
+        width: 100%;
+        padding: 1rem;
+    }
+
+    #app-container {
+        flex-direction: column;
+    }
+
+    .table-row > div {
+        width: 100% !important;
+        text-align: center;
+        margin: auto;
+    }
+
+    .table-row:nth-child(even), .table-row:nth-child(odd) {
+        background-color: rgba(139, 92, 246, 0.03);
+    }
+
+    #header {
+        display: none;
+    }
+
+    #wait_time_table:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    #patient_volume_card > b, #wait_time_card > b {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .annotation-text {
+        font-size: 0.7rem !important;
+    }
+
+    #patient_volume_hm {
+        height: 350px;
+    }
+}
